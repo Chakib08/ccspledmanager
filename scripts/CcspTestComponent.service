@@ -1,15 +1,15 @@
 [Unit]
-Description=CcspTestComponent service
+Description=Ccsp Led Manager service
 
 After=ccspwifiagent.service 
 
 [Service]
 Type=forking
-WorkingDirectory=/usr/ccsp/testcomponent
+WorkingDirectory=/usr/ccsp/ccspledmanager
 Environment="Subsys=eRT."
 Environment="LOG4C_RCPATH=/etc"
 EnvironmentFile=/etc/device.properties
-ExecStart=/usr/bin/test_component -subsys $Subsys
+ExecStart=/usr/bin/ccspLedManager -subsys $Subsys
 
 StandardOutput=syslog+console
 
